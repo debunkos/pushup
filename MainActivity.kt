@@ -76,6 +76,7 @@ class MainActivity : Activity() {
         }
         ble = BleBridge(this, web)
         web.addJavascriptInterface(ble, "AndroidBLE")
+        web.addJavascriptInterface(NotifyBridge(this), "AndroidNotify")
         web.loadUrl("https://$host/assets/index.html")
     }
 

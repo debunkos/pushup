@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b0d10">
-<title>Pushup</title>
+<title>OIXII Pushup</title>
 <style>
 :root{--bg:#f4f5f7;--card:#fff;--tx:#0f1115;--mu:#6b7280;--ln:#e4e7ec;--ac:#0b9f79;--acx:#fff;--bad:#e5484d;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0d10;--card:#14171c;--tx:#f3f4f6;--mu:#9aa3af;--ln:#232830;--ac:#2dd4a7;--acx:#04120d;color-scheme:dark}}
@@ -74,6 +74,36 @@ details summary{font-weight:600;margin-top:10px;color:var(--ac)}
 textarea{font:12px/1.4 ui-monospace,monospace;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:10px;width:100%;margin:10px 0}
 input[type=text]{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:8px;width:150px}
 .set input[type=number]{width:110px;text-align:right}
+.top{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:10px}.logo{width:34px;height:34px;border-radius:9px;flex:none}
+.brand b{display:block;font-size:19px;letter-spacing:.14em;line-height:1.05}
+.brand span{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mu)}
+body.fit{overflow:hidden}body.fit main{padding-bottom:0}
+#t-train.on{display:flex;flex-direction:column;gap:8px;height:calc(100vh - 76px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));height:calc(100dvh - 76px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px))}
+#t-train>*{flex:none}#t-train .card{margin:0}#t-train .btn{margin:0}#t-train .seg{margin:0}
+.seg.sm button{padding:7px 4px;font-size:14px}
+#t-train .count,#t-train .count.tap{flex:1 1 auto;min-height:0;padding:8px;display:flex;flex-direction:column;justify-content:center;position:relative}
+
+.card.mini{padding:10px 12px;border-radius:18px}.card.mini .bar{height:26px}.card.mini .barl{margin:4px 2px 0}
+#camBox .row{margin-top:8px}#camBox #vid{width:64px;height:48px}#camBox #gr{height:48px}
+#lightTxt{margin:4px 2px 0;font-size:12px}#lightTxt:empty,#dayProg:empty{display:none}
+.stats{margin:0;gap:6px}.stats div{padding:7px 4px;border-radius:14px}.stats b{font-size:17px}.stats span{font-size:11px}
+.btnrow{display:flex;gap:8px}.btnrow .btn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px;padding:11px 6px}
+.varb{position:absolute;top:8px;right:8px}.varb:disabled{opacity:.5}
+.one{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:13px}
+#planBox{padding:10px 12px}#planBox select{flex:1;min-width:0}
+#pop{position:fixed;left:16px;right:16px;top:calc(64px + env(safe-area-inset-top,0px));z-index:15;max-width:488px;margin:0 auto;background:var(--card);border:1px solid var(--ln);border-radius:16px;padding:12px 16px;font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .25s}
+#pop.on{opacity:1;pointer-events:auto}#pop b{color:var(--ac)}
+.days{display:flex;gap:6px;margin:10px 0}
+.days button{flex:1;border:1px solid var(--ln);background:var(--bg);color:var(--mu);font:inherit;font-size:13px;font-weight:600;padding:8px 0;border-radius:10px}
+.days button.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+input[type=time]{font:inherit;color:var(--tx);background:var(--bg);border:1px solid var(--ln);border-radius:10px;padding:8px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mu)}
+.mk:not([style*="left"]){display:none}
+#t-train .count{container-type:size}
+#t-train #reps{font-size:clamp(40px,48cqh,128px);line-height:1}
+#t-train #sub{max-width:100%;padding:0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-height:720px){#camBox .row{display:none}}
 </style>
 </head>
 <body>
@@ -88,36 +118,40 @@ input[type=text]{font:inherit;color:var(--tx);background:var(--bg);border:1px so
 
 <main>
 <section class="tab on" id="t-train">
-  <header><h1>Pushup</h1><span class="pill" id="hrPill">♥ –</span></header>
-  <div class="seg" id="tmSeg"><button data-tm="free">Freies Training</button><button data-tm="plan">Nach Plan</button></div>
+  <header class="top"><div class="brand"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5eead4"/><stop offset="1" stop-color="#14b88a"/></linearGradient></defs><rect width="48" height="48" rx="12" fill="#0b0d10"/><path d="M24 9.5a14.5 14.5 0 1 0 14.5 14.5" fill="none" stroke="url(#lg)" stroke-width="4" stroke-linecap="round"/><path d="M18.5 27 24 21l5.5 6" fill="none" stroke="url(#lg)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 33.5h14" fill="none" stroke="url(#lg)" stroke-width="3.6" stroke-linecap="round"/></svg><div><b>OIXII</b><span>Pushup</span></div></div><span class="pill" id="hrPill">♥ –</span></header>
+  <div class="seg sm" id="tmSeg"><button data-tm="free">Freies Training</button><button data-tm="plan">Nach Plan</button></div>
+  <div class="seg sm" id="modeSeg"><button data-m="cam">Kamera</button><button data-m="touch">Nase / Touch</button><button data-m="audio">Stimme</button></div>
   <div class="card" id="planBox" hidden>
-    <div class="set" style="padding-top:0"><div>Einheit<small id="planSum"></small></div><select id="daySel"></select></div>
-    <div class="mu" id="stepList" style="margin-top:8px"></div>
+    <div class="row"><select id="daySel"></select><span class="mu" id="nextLine"></span></div>
+    <div class="mu one" id="planSum" style="margin-top:6px"></div><div class="mu one" id="stepList"></div>
   </div>
-  <div class="seg" id="modeSeg"><button data-m="cam">Kamera</button><button data-m="touch">Nase / Touch</button><button data-m="audio">Stimme</button></div>
-  <div class="card count" id="pad"><div id="reps">0</div><div class="mu" id="sub">Bereit</div></div>
-  <div class="card" id="camBox">
+  <div class="card count" id="pad"><button class="chip varb" id="varBtn">Standard</button><div id="reps">0</div><div class="mu" id="sub">Bereit</div></div>
+  <div class="card mini" id="camBox">
     <div class="bar" id="bar"><div class="fill" id="fill"></div><span class="mk" id="mkU"></span><span class="mk" id="mkD"></span></div>
     <div class="barl"><span>Oben</span><b id="near">Nähe 0 %</b><span>Display</span></div>
-    <p class="mu" id="lightTxt" style="margin:-6px 2px 12px"></p>
-    <div class="row"><video id="vid" playsinline muted></video><canvas id="gr" width="400" height="144"></canvas></div>
-    <p class="mu" style="margin:10px 0 0">Handy mit der Frontkamera nach oben direkt unter den Kopf legen. Der Balken zeigt, wie nah dein Kopf dem Display ist. Die Linien markieren, ab wann „unten“ und „oben“ gilt. Empfindlichkeit und Tiefe stellst du unter Einstellungen ein.</p>
+    <div class="row"><video id="vid" playsinline muted></video><canvas id="gr" width="400" height="100"></canvas></div>
+    <div class="mu" id="lightTxt"></div>
   </div>
-  <div class="card" id="audBox" hidden>
+  <div class="card mini" id="audBox" hidden>
     <div class="bar" id="aBar"><div class="fill" id="aFill"></div><span class="mk" id="aMk" style="left:50%"></span></div>
     <div class="barl"><span>Leise</span><b id="aTxt">Warte auf Laut</b><span>Laut</span></div>
-    <p class="mu" style="margin:0">Sprich bei jeder Wiederholung einen kurzen Laut, z. B. „äh“, „a“, „e“, „i“, „o“ oder „u“. Die App zählt jeden Laut, unterscheidet die Vokale aber nicht. Während des Satzes gibt sie keine Töne oder Sprache aus, damit sie sich nicht selbst zählt. Der Stimmfilter unterdrückt Klatschen und Rauschen. Sprich nah am Handy.</p>
   </div>
   <div class="stats"><div><b id="tm">0:00</b><span>Zeit</span></div><div><b id="hr">–</b><span id="hrz">Puls</span></div><div><b id="hrAvg">–</b><span>Ø Puls</span></div></div>
-  <div class="mu" id="dayProg" style="text-align:center;margin:-2px 0 12px"></div>
+  <div class="mu" id="dayProg" style="text-align:center"></div>
   <button class="btn" id="go">Start</button>
-  <button class="btn ghost" id="fin" hidden>Training beenden</button>
-  <button class="btn ghost" id="hrBtn">Pulssensor verbinden</button>
-  <button class="btn ghost" id="rst">Zurücksetzen</button>
+  <div class="btnrow"><button class="btn ghost" id="hrBtn">Pulssensor verbinden</button><button class="btn ghost" id="fin" hidden>Beenden</button><button class="btn ghost" id="rst">Zurücksetzen</button></div>
 </section>
 
 <section class="tab" id="t-plan">
   <header><h1>Plan</h1><span class="pill" id="planMax">Max: –</span></header>
+  <div class="card" id="nextBox">
+    <div class="eyebrow">Nächste Einheit</div>
+    <div id="nextTxt" style="font-size:21px;font-weight:700;margin:2px 0"></div>
+    <div class="mu" id="nextSub"></div>
+    <div class="days" id="dayChips"></div>
+    <div class="set"><div>Uhrzeit</div><input type="time" id="schTime"></div>
+    <div class="set"><div>Erinnerung<small id="notiHint"></small></div><input type="checkbox" id="schOn"></div>
+  </div>
   <div class="card">
     <h2 style="margin-top:0">Dein Maximum</h2>
     <p class="mu">Der Plan richtet sich nach deiner maximalen Zahl sauberer Liegestütze am Stück. Gib sie ein oder ermittle sie mit dem Max-Test. Ohne Angabe nutzt die App Richtwerte für das gewählte Niveau.</p>
@@ -130,6 +164,7 @@ input[type=text]{font:inherit;color:var(--tx);background:var(--bg);border:1px so
     <h2 style="margin-top:0">Persönliche Angaben</h2>
     <p class="mu">Optional, bleibt auf deinem Gerät. Der BMI wird automatisch berechnet. Ohne Max-Test passt der Plan seine Richtwerte an Geschlecht und BMI an.</p>
     <div class="set"><div>Geschlecht</div><select id="bSex"><option value="">keine Angabe</option><option value="m">männlich</option><option value="w">weiblich</option><option value="d">divers</option></select></div>
+    <div class="set"><div>Alter (Jahre)</div><input type="number" id="bY" inputmode="numeric" min="10" max="100"></div>
     <div class="set"><div>Größe (cm)</div><input type="number" id="bH" inputmode="decimal" min="100" max="250"></div>
     <div class="set"><div>Gewicht (kg)</div><input type="number" id="bW" inputmode="decimal" min="30" max="300"></div>
     <div class="set"><div>Brustumfang (cm)</div><input type="number" id="bC" inputmode="decimal"></div>
@@ -187,11 +222,14 @@ input[type=text]{font:inherit;color:var(--tx);background:var(--bg);border:1px so
     <p class="mu"><b>Nase / Touch:</b> Jede Berührung zählt eine Wiederholung (0,4 s Sperrzeit). Ob die Nase das Display auslöst, hängt vom Gerät ab.</p>
     <p class="mu"><b>Stimme:</b> Das Mikrofon zählt jeden kurzen Laut (äh, a, e, i, o, u) als Wiederholung, mit automatischer Anpassung an den Umgebungslärm. Vokale werden nicht unterschieden.</p>
     <p class="mu"><b>Puls:</b> Bluetooth-LE-Sensoren mit Standard-Herzfrequenzprofil (Brustgurte, Armbänder, Uhren mit Übertragungsfunktion). Bei Huawei-Uhren hängt die Funktion von Modell und Firmware ab. Benötigt Chrome oder Edge auf Android oder Desktop, Safari auf dem iPhone unterstützt Web Bluetooth nicht.</p>
+    <p class="mu"><b>Varianten:</b> Neben Standard gibt es enge Liegestütze (Schalter „Standard/Eng“ im Zähler). Sie belasten den Trizeps stärker, deshalb sinken die Wiederholungsziele im Plan um 20 %.</p>
+    <p class="mu"><b>Erinnerung:</b> Im Plan-Tab legst du Trainingstage und Uhrzeit fest. Die Benachrichtigung kommt in der APK auch bei geschlossener App, im Browser nur bei geöffneter Seite.</p>
+    <p class="mu"><b>Maximalpuls:</b> Wird aus Alter und Geschlecht geschätzt (Tanaka bzw. Gulati). Das ist nur eine grobe Schätzung, manuell änderbar unter Optionen.</p>
     <p class="mu"><b>Extras:</b> Planmodus mit Pausen-Timer und Ansage, Motivations-Feedback (regelbasiert, aus deinem Tempo und Verlauf), Tagesziel mit eigener Belohnung, Auszeichnungen, Backup und Import, Trainingsplan mit Max-Test, Ziel mit Ansage, Zahlen laut ansagen, Pulszonen, Rekord im Verlauf, automatisches Wiederverbinden des Pulssensors, Hell/Dunkel-Design.</p>
   </div>
   <div class="card"><h2 style="margin-top:0">Haftungsausschluss</h2><ul class="disc" id="discB" style="padding-left:18px;margin:0"></ul></div>
   <div class="card"><h2 style="margin-top:0">Module</h2><div id="modList"></div></div>
-  <p class="mu" style="text-align:center">Pushup · Version 1.4</p>
+  <p class="mu" style="text-align:center">OIXII Pushup · Version 1.5</p>
 </section>
 </main>
 
@@ -202,6 +240,7 @@ input[type=text]{font:inherit;color:var(--tx);background:var(--bg);border:1px so
   <button class="btn ghost" id="bleX">Schließen</button>
 </div></div>
 <nav><button data-t="train" class="on">Training</button><button data-t="plan">Plan</button><button data-t="hist">Verlauf</button><button data-t="set">Optionen</button><button data-t="info">Info</button></nav>
+<div id="pop" role="status"></div>
 <div id="toast"></div>
 
 <script>
@@ -221,13 +260,14 @@ const Settings={items:[],add(i){Cfg.def[i.k]=i.def;this.items.push(i)},
     r.appendChild(el);vl&&r.appendChild(vl);box.appendChild(r)})}};
 function applyTheme(){const t=Cfg.get("theme");t==="auto"?document.documentElement.removeAttribute("data-theme"):document.documentElement.setAttribute("data-theme",t)}
 [{k:"cd",type:"range",label:"Start-Timer",hint:"Zeit zum Hinlegen, bis die Zählung beginnt",min:0,max:60,def:10,unit:" s"},
- {k:"sens",type:"range",label:"Kamera-Empfindlichkeit",hint:"Höher = reagiert auf kleinere Kopfbewegungen",min:1,max:10,def:5},
- {k:"depth",type:"range",label:"Kamera-Tiefe",hint:"Wie nah der Kopf dem Display kommen muss",min:55,max:80,step:5,def:65,unit:" %"},
+ {k:"sens",type:"range",label:"Kamera-Empfindlichkeit",hint:"Höher = reagiert auf kleinere Kopfbewegungen",min:1,max:20,def:10},
+ {k:"depth",type:"range",label:"Kamera-Tiefe",hint:"Wie nah der Kopf dem Display kommen muss",min:55,max:80,step:5,def:60,unit:" %"},
  {k:"goal",type:"range",label:"Ziel (0 = aus)",min:0,max:100,step:5,def:0},
  {k:"snd",type:"check",label:"Töne",def:true},
  {k:"speak",type:"check",label:"Wiederholungen ansagen",hint:"Zahl und Ziel per Sprachausgabe",def:false},
  {k:"vib",type:"check",label:"Vibration",def:true},
- {k:"maxhr",type:"range",label:"Maximalpuls",hint:"Für die Pulszonen Z1 bis Z5",min:120,max:220,def:190,unit:" bpm"},
+ {k:"maxhrauto",type:"check",label:"Maximalpuls automatisch",hint:"Aus Alter und Geschlecht (Plan, Persönliche Angaben)",def:true},
+ {k:"maxhr",type:"range",label:"Maximalpuls manuell",hint:"Gilt, wenn automatisch aus ist oder kein Alter eingetragen wurde",min:120,max:220,def:190,unit:" bpm"},
  {k:"allbt",type:"check",label:"Alle Bluetooth-Geräte anzeigen",hint:"Falls dein Sensor in der Liste fehlt",def:false},
  {k:"theme",type:"select",label:"Design",opts:[["auto","Automatisch"],["light","Hell"],["dark","Dunkel"]],def:"auto",on:()=>applyTheme()}].forEach(i=>Settings.add(i));
 [{k:"auto",type:"check",label:"Satz automatisch beenden",hint:"Im Planmodus, sobald das Ziel erreicht ist",def:true},
@@ -237,7 +277,7 @@ function applyTheme(){const t=Cfg.get("theme");t==="auto"?document.documentEleme
  {k:"day",type:"range",label:"Tagesziel (Wdh. gesamt)",hint:"0 = aus",min:0,max:500,step:10,def:0},
  {k:"reward",type:"text",label:"Meine Belohnung",hint:"Wird beim Tagesziel angezeigt",def:"",ph:"z. B. Eis essen"},
  {k:"lit",type:"check",label:"Display als Zusatzlicht",hint:"Weiße Fläche bei Dunkelheit für die Kamera",def:true}].forEach(i=>Settings.add(i));
-[{k:"asens",type:"range",label:"Stimm-Empfindlichkeit",hint:"Höher = reagiert auf leisere Laute",min:1,max:10,def:5},
+[{k:"asens",type:"range",label:"Stimm-Empfindlichkeit",hint:"Höher = reagiert auf leisere Laute",min:1,max:20,def:20},
  {k:"avoice",type:"check",label:"Stimmfilter",hint:"Klatschen und Rauschen nicht zählen",def:true},
  {k:"vcoach",type:"select",label:"Sprach-Coach",hint:"Gesprochene Anweisungen und Technik-Tipps",opts:[["off","Aus"],["sparse","Sparsam"],["active","Aktiv"]],def:"off"},
  {k:"vstyle",type:"select",label:"Coach-Stil",opts:[["calm","Ruhig"],["mot","Motivierend"],["strict","Streng"]],def:"mot"}].forEach(i=>Settings.add(i));
@@ -246,7 +286,7 @@ const Modules={list:[],register(m){this.list.push(m);if(m.kind==="counter")App.c
 let ac,tt;
 function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(tt);tt=setTimeout(()=>e.style.display="none",5000)}
 function beep(f=880,d=.08){if(!Cfg.get("snd")||(App.mode==="audio"&&App.running))return;try{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.value=.1;o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
-function speak(t,f){if((!f&&!Cfg.get("speak"))||!window.speechSynthesis||(App.mode==="audio"&&App.running))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="de-DE";speechSynthesis.speak(u)}catch(e){}}
+function speak(t,f){if((!f&&!Cfg.get("speak"))||!window.speechSynthesis||(App.mode==="audio"&&App.running))return;try{if(!f&&speechSynthesis.speaking)return;const u=new SpeechSynthesisUtterance(t);u.lang="de-DE";speechSynthesis.speak(u)}catch(e){}}
 const fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 
 /* ---------- Haftungsausschluss ---------- */
@@ -267,22 +307,30 @@ $("#ackBtn").onclick=()=>{Store.set("ack1",true);$("#gate").hidden=true};
 /* ---------- Training: Modi, Timer, Plan-Ablauf ---------- */
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const PM=()=>Modules.list.find(m=>m.id==="plan");
+if(!Store.get("mig15",false)){try{["sens","depth","asens"].forEach(k=>localStorage.removeItem("pu_cfg_"+k))}catch(e){}Store.set("mig15",true)}
 const secs=p=>{const m=String(p).match(/(\d+)(?:–(\d+))?\s*(s|min)/);if(!m)return 45;return Math.round((+m[1]+(m[2]?+m[2]:+m[1]))/2)*(m[3]==="min"?60:1)};
+function hrMax(){const d=Store.get("body",{});if(Cfg.get("maxhrauto")&&d.Y>0)return Math.round(d.sex==="w"?206-.88*d.Y:208-.7*d.Y);return Cfg.get("maxhr")}
 Object.assign(App,{tm:Store.get("tm","free"),steps:[],pi:0,tot:0,setlog:[],rid:0});
+let pt;
+function pop(t){const e=$("#pop");e.innerHTML="<b>Hinweis</b><br>"+t;e.classList.add("on");clearTimeout(pt);pt=setTimeout(()=>e.classList.remove("on"),6000);e.onclick=()=>e.classList.remove("on")}
+const HINTS={cam:"Handy mit der Frontkamera nach oben direkt unter den Kopf legen. Der Balken zeigt, wie nah dein Kopf dem Display ist.",touch:"Berühre bei jeder Wiederholung mit der Nase das Display.",audio:"Sprich bei jeder Wiederholung einen kurzen Laut, z. B. äh, a, e, i oder o. Sprich nah am Handy."};
 function setMode(m){App.mode=m;Store.set("mode",m);$$("#modeSeg button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));$("#camBox").hidden=m!=="cam";$("#audBox").hidden=m!=="audio";$("#pad").classList.toggle("tap",m==="touch")}
-$$("#modeSeg button").forEach(b=>b.onclick=()=>setMode(b.dataset.m));setMode(Store.get("mode","cam"));
+$$("#modeSeg button").forEach(b=>b.onclick=()=>{if(App.state!=="idle")return;setMode(b.dataset.m);pop(HINTS[b.dataset.m])});
+setMode(Store.get("mode","cam"));
 const lbl=s=>s.t+" · Satz "+s.i+"/"+s.n+(s.goal?" · Ziel "+s.goal:"");
 const hint=()=>{if(App.test)return"Max-Test: so viele saubere Wdh. wie möglich";const s=App.tm==="plan"&&App.steps[App.pi];if(s)return lbl(s);const g=Cfg.get("goal");return g?"Ziel: "+g:App.mode==="cam"?"Zählt …":App.mode==="audio"?"Sprich bei jeder Wiederholung einen Laut":"Tippe mit der Nase aufs Display"};
+function setVar(v){Store.set("var",v);$("#varBtn").textContent=v==="eng"?"Eng":"Standard";if(App.tm==="plan")loadSteps()}
 function setTM(m){App.tm=m;Store.set("tm",m);$$("#tmSeg button").forEach(b=>b.classList.toggle("on",b.dataset.tm===m));$("#planBox").hidden=m!=="plan";if(m==="plan")fillDays();if(App.state==="idle")$("#sub").textContent=m==="plan"&&App.steps[0]?"Bereit · "+lbl(App.steps[0]):"Bereit"}
 $$("#tmSeg button").forEach(b=>b.onclick=()=>setTM(b.dataset.tm));
+$("#varBtn").onclick=()=>setVar(Store.get("var","std")==="eng"?"std":"eng");
 function fillDays(){const pm=PM();if(!pm||!pm.cur)return;const{P}=pm.cur(),sel=$("#daySel");sel.innerHTML=P.days.map((d,i)=>`<option value="${i}">${d.n}</option>`).join("");sel.value=Math.min(Store.get("plan_day",0),P.days.length-1);loadSteps()}
 function loadSteps(){const pm=PM();if(!pm||!pm.cur)return;App.steps=pm.steps();App.pi=0;const{P,w}=pm.cur(),g={};App.steps.forEach(x=>(g[x.t]=g[x.t]||[]).push(x));
-  $("#planSum").textContent=P.name+" · Woche "+(w+1)+" · "+App.steps.length+" Sätze";$("#stepList").innerHTML=Object.values(g).map(a=>a[0].t+": "+(a[0].n>1?a.length+" × ":"")+a[0].txt).join("<br>");
+  $("#planSum").textContent=P.name+" · Woche "+(w+1)+" · "+App.steps.length+" Sätze";$("#stepList").textContent=Object.values(g).map(a=>a[0].t+" "+(a[0].n>1?a.length+" × ":"")+a[0].txt).join(" · ");
   if(App.state==="idle"&&App.tm==="plan"&&App.steps[0])$("#sub").textContent="Bereit · "+lbl(App.steps[0])}
 $("#daySel").onchange=()=>{Store.set("plan_day",+$("#daySel").value);loadSteps()};
 Bus.on("planchange",()=>{if(App.tm==="plan"&&App.state==="idle")fillDays()});
 function ui(){const s=App.state,p=App.tm==="plan";$("#go").textContent={idle:"Start",count:"Abbrechen",run:p?"Satz fertig":"Stopp",rest:"Pause überspringen"}[s];
-  $("#go").classList.toggle("stop",s==="count"||(s==="run"&&!p));$("#fin").hidden=!(p&&(s==="run"||s==="rest"));
+  $("#go").classList.toggle("stop",s==="count"||(s==="run"&&!p));$("#fin").hidden=!(p&&(s==="run"||s==="rest"));$("#hrBtn").hidden=!$("#fin").hidden;$("#varBtn").disabled=s!=="idle";
   ["#modeSeg","#tmSeg","#planBox"].forEach(q=>$(q).classList.toggle("lock",s!=="idle"))}
 function dayProg(){const d=Cfg.get("day"),t0=new Date().setHours(0,0,0,0),tot=Store.get("hist",[]).filter(x=>x.d>=t0).reduce((a,x)=>a+x.reps,0)+(App.state!=="idle"?App.tot:0);
   $("#dayProg").textContent=d?"Heute: "+tot+" / "+d+" Wdh.":(tot?"Heute: "+tot+" Wdh.":"");return tot}
@@ -292,7 +340,7 @@ Bus.on("rep",()=>{if(!App.running)return;App.reps++;App.tot++;$("#reps").textCon
   if(g&&App.reps===g&&!App.test)setTimeout(()=>beep(1200,.4),150);
   if(s&&s.auto&&Cfg.get("auto")&&App.reps>=s.goal){const id=App.rid;setTimeout(()=>{if(App.state==="run"&&App.rid===id)endSet()},800)}
   dayProg();const p=$("#pad");p.classList.remove("pop");void p.offsetWidth;p.classList.add("pop")});
-Bus.on("hr",b=>{$("#hr").textContent=b;$("#hrPill").textContent="♥ "+b;const q=b/Cfg.get("maxhr");$("#hrz").textContent="Puls · Z"+(q<.6?1:q<.7?2:q<.8?3:q<.9?4:5);
+Bus.on("hr",b=>{$("#hr").textContent=b;$("#hrPill").textContent="♥ "+b;const q=b/hrMax();$("#hrz").textContent="Puls · Z"+(q<.6?1:q<.7?2:q<.8?3:q<.9?4:5);
   if(App.running){App.hr.push(b);$("#hrAvg").textContent=Math.round(App.hr.reduce((a,c)=>a+c,0)/App.hr.length)}});
 function beginSet(){App.rid++;const c=App.cur;c.begin&&c.begin();beep(1300,.3);Cfg.get("vib")&&navigator.vibrate&&navigator.vibrate(200);
   Object.assign(App,{state:"run",running:true,reps:0});$("#reps").textContent=0;$("#sub").textContent=hint();ui();Bus.emit("setstart");
@@ -301,7 +349,7 @@ async function start(){
   if(App.tm==="plan"&&!App.steps.length){toast("Für den Planmodus fehlt eine Einheit. Prüfe den Tab Plan.");return}
   try{ac=ac||new AudioContext()}catch(e){}
   const c=App.counters[App.mode];$("#go").disabled=true;const ok=await c.start();$("#go").disabled=false;if(!ok)return;
-  const id=++App.run;Object.assign(App,{state:"count",cur:c,reps:0,tot:0,pi:0,setlog:[],hr:[],t0:0});$("#tm").textContent="0:00";$("#hrAvg").textContent="–";ui();
+  const id=++App.run;Object.assign(App,{state:"count",cur:c,reps:0,tot:0,pi:0,setlog:[],hr:[],t0:0});$("#tm").textContent="0:00";$("#hrAvg").textContent="–";ui();pop(HINTS[App.mode]);
   try{App.wl=await navigator.wakeLock.request("screen")}catch(e){}
   for(let i=Cfg.get("cd");i>0&&App.run===id;i--){$("#reps").textContent=i;$("#sub").textContent=App.tm==="plan"?"Position einnehmen · "+lbl(App.steps[0]):"Geh in Position …";beep(i<=3?1000:600,.1);await sleep(1000)}
   if(App.run!==id)return;
@@ -313,7 +361,7 @@ async function endSet(){
   App.pi++;const nx=App.steps[App.pi],w=Cfg.get("warn");App.state="rest";ui();beep(900,.15);Bus.emit("reststart",{nx});Cfg.get("vib")&&navigator.vibrate&&navigator.vibrate(120);
   for(let r=st.rest;r>0&&App.state==="rest"&&App.rid===rid;r--){
     $("#reps").textContent=fmt(r);$("#sub").textContent="Pause · als Nächstes: "+lbl(nx);
-    if(w>0&&r===w&&st.rest>w)speak("Noch "+w+" Sekunden. Gleich: "+(nx.goal?nx.goal+" Wiederholungen":"nächster Satz")+".",true);
+    if(w>0&&r===w&&st.rest>w){speak("Noch "+w+" Sekunden. Gleich: "+(nx.goal?nx.goal+" Wiederholungen":"nächster Satz")+".",true);Bus.emit("restwarn")}
     if(r<=3)beep(1000,.1);await sleep(1000)}
   if(App.state==="rest"&&App.rid===rid)beginSet();
 }
@@ -321,8 +369,8 @@ function stop(save,complete){
   if(App.state==="idle")return;
   if(App.state==="run"&&App.tm==="plan"&&App.reps>0)App.setlog.push(App.reps);
   const reps=App.tot,dur=Math.round((Date.now()-(App.t0||Date.now()))/1000),h=App.hr,sets=App.tm==="plan"?App.setlog:[App.tot],tst=App.test;
-  App.run++;App.rid++;App.state="idle";App.running=false;App.cur.stop();clearInterval(App.tick);try{App.wl&&App.wl.release()}catch(e){}
-  if(save&&reps>0)Bus.emit("session",{d:Date.now(),reps,dur,mode:App.mode,sets:sets.length,best:Math.max(0,...sets),plan:App.tm==="plan"||undefined,hrAvg:h.length?Math.round(h.reduce((a,c)=>a+c,0)/h.length):null,hrMax:h.length?Math.max(...h):null});
+  App.run++;App.rid++;App.state="idle";App.running=false;App.cur.stop();clearInterval(App.tick);try{App.wl&&App.wl.release()}catch(e){}try{speechSynthesis.cancel()}catch(e){}
+  if(save&&reps>0)Bus.emit("session",{d:Date.now(),reps,dur,mode:App.mode,sets:sets.length,best:Math.max(0,...sets),plan:App.tm==="plan"||undefined,v:Store.get("var","std")==="eng"?"eng":undefined,hrAvg:h.length?Math.round(h.reduce((a,c)=>a+c,0)/h.length):null,hrMax:h.length?Math.max(...h):null});
   if(complete)Bus.emit("plandone");
   App.test=false;if(tst&&save&&reps>0)Bus.emit("maxtest",reps);
   App.t0=0;App.pi=0;ui();
@@ -331,14 +379,14 @@ function stop(save,complete){
 }
 function reset(){
   const b=$("#rst");
-  if((App.state!=="idle"||App.reps>0||App.pi>0)&&!b.dataset.s){b.dataset.s=1;b.textContent="Wirklich von vorn beginnen? Nochmal tippen";setTimeout(()=>{delete b.dataset.s;b.textContent="Zurücksetzen"},4000);return}
+  if((App.state!=="idle"||App.reps>0||App.pi>0)&&!b.dataset.s){b.dataset.s=1;b.textContent="Sicher? Nochmal tippen";setTimeout(()=>{delete b.dataset.s;b.textContent="Zurücksetzen"},4000);return}
   delete b.dataset.s;b.textContent="Zurücksetzen";stop(false);
   Object.assign(App,{reps:0,tot:0,pi:0,setlog:[],test:false});$("#reps").textContent=0;$("#tm").textContent="0:00";$("#hrAvg").textContent="–";
   if(App.tm==="plan")loadSteps();else $("#sub").textContent="Bereit";toast("Zurückgesetzt. Du startest wieder ganz von vorn.")}
 $("#go").onclick=()=>{const s=App.state;if(s==="idle")start();else if(s==="count")stop(false);else if(s==="run")App.tm==="plan"?endSet():stop(true);else if(s==="rest"){App.rid++;beginSet()}};
 $("#fin").onclick=()=>stop(true);$("#rst").onclick=reset;
-$$("nav button").forEach(b=>b.onclick=()=>{if(App.test&&App.state==="idle"&&b.dataset.t!=="train"){App.test=false;$("#sub").textContent="Bereit"}$$("nav button").forEach(x=>x.classList.toggle("on",x===b));$$(".tab").forEach(t=>t.classList.toggle("on",t.id==="t-"+b.dataset.t))});
-setTM(App.tm);ui();dayProg();
+$$("nav button").forEach(b=>b.onclick=()=>{if(App.test&&App.state==="idle"&&b.dataset.t!=="train"){App.test=false;$("#sub").textContent="Bereit"}$("#pop").classList.remove("on");document.body.classList.toggle("fit",b.dataset.t==="train");$$("nav button").forEach(x=>x.classList.toggle("on",x===b));$$(".tab").forEach(t=>t.classList.toggle("on",t.id==="t-"+b.dataset.t))});
+setVar(Store.get("var","std"));setTM(App.tm);ui();dayProg();document.body.classList.add("fit");
 
 /* ---------- Modul: Kamera-Zähler ---------- */
 Modules.register({id:"cam",kind:"counter",name:"Kamerazählung",desc:"Lichtrobuste Kopfnähe-Erkennung mit Hysterese und Zykluskontrolle",W:56,H:42,S:[.94,.97,.985,1,1.015,1.03,1.06],
@@ -384,7 +432,7 @@ Modules.register({id:"cam",kind:"counter",name:"Kamerazählung",desc:"Lichtrobus
       if(!bad&&bs<s0*(mean<45?.93:.96))this.x+=ls;
       this.xs+=.5*(this.x-this.xs);const now=Date.now(),w=this.win;w.push([now,this.xs]);while(w[0][0]<now-15000)w.shift();
       let lo=1e9,hi=-1e9;for(const q of w){if(q[1]<lo)lo=q[1];if(q[1]>hi)hi=q[1]}
-      const span=hi-lo,ms=.6-.05*Cfg.get("sens"),ok=span>=ms;
+      const span=hi-lo,ms=Math.max(.08,.65-.03*Cfg.get("sens")),ok=span>=ms;
       this.pd+=.6*((this.xs-lo)/Math.max(span,ms)-this.pd);const pv=Math.max(0,Math.min(1,this.pd));
       const dn=Cfg.get("depth")/100,up=Math.min(.45,1-dn);
       if(this.st==="up"){this.rmin=Math.min(this.rmin,this.xs);if(ok&&pv>=dn){this.st="down";this.tDown=now;this.rmax=this.xs}}
@@ -428,7 +476,7 @@ Modules.register({id:"audio",kind:"counter",name:"Stimmzählung",desc:"Zählt La
     for(let i=0;i<n;i++){s+=b[i]*b[i];if(i&&(b[i]>0)!==(b[i-1]>0))z++}
     const rms=Math.sqrt(s/n),zcr=z/n,now=Date.now();
     if(!this.on)this.floor=Math.max(.002,this.floor*.97+Math.min(rms,this.floor*3+.002)*.03);
-    const thr=Math.max(.02,this.floor*(2+(10-Cfg.get("asens"))*.5));
+    const thr=Math.max(.015,this.floor*(2+(20-Cfg.get("asens"))*.25));
     if(!this.on&&rms>thr&&now-this.last>450&&now-this.t0>700){this.on=true;this.fired=false;this.t1=now;this.vz=1}
     if(this.on){this.vz=Math.min(this.vz,zcr);
       if(!this.fired&&now-this.t1>=60){this.fired=true;if(!Cfg.get("avoice")||this.vz<.25){this.last=now;Bus.emit("rep")}}
@@ -494,6 +542,8 @@ Modules.register({id:"hr",kind:"sensor",name:"Pulssensor (Bluetooth)",desc:"Ger�
 const R=(M,p)=>Math.max(1,Math.round(M*p));
 const E=(t,s,r,p,i,o)=>Object.assign({t,s,r,p,i},o);
 function adj(x){const d=Store.get("body",{}),b=d.H&&d.W?d.W/((d.H/100)**2):0;let m=d.sex==="w"?.7:d.sex==="d"?.85:1;if(b>=30)m*=.7;else if(b&&b<18.5)m*=.9;return Math.max(3,Math.round(x*m))}
+function V(e){if(Store.get("var","std")==="eng"&&/Standard-Liegestütze/.test(e.t)){e=Object.assign({},e,{t:e.t.replace("Standard-Liegestütze","Enge Liegestütze")});
+  if(typeof e.r==="number")e.r=Math.max(1,Math.round(e.r*.8));if(typeof e.g==="number")e.g=Math.max(1,Math.round(e.g*.8))}return e}
 const PLAN={
  beg:{name:"Anfänger",freq:"3 Einheiten pro Woche (z. B. Mo/Mi/Fr)",def:6,days:[
   {n:"Einheit A · Technik und Volumen",f:"Saubere Ausführung, moderates Volumen",ex:(M,w)=>[E(M<5?"Hände erhöht (Tisch oder Bank)":"Standard-Liegestütze",[4,4,5,3][w],R(M,[.5,.55,.6,.4][w]),"90 s","RIR 2–3")]},
@@ -526,13 +576,13 @@ Modules.register({id:"plan",kind:"feature",name:"Trainingsplan",desc:"4-Wochen-P
     Bus.on("maxtest",n=>{Store.set("plan_max",n);this.render();$("nav button[data-t=plan]").click();toast("Neues Maximum: "+n+" Wiederholungen")});
     $("#wkSeg").onclick=e=>{const v=e.target.dataset.w;if(v!==undefined){this.wk=+v;Store.set("plan_wk",this.wk);this.render()}};
     $("#planOut").onclick=e=>{const g=e.target.dataset.g;if(g){Cfg.set("goal",+g);Settings.render();$("nav button[data-t=train]").click();toast("Ziel pro Satz: "+g+" Wiederholungen")}};
-    $("#planOut").onchange=e=>{const k=e.target.dataset.k;if(k){const d=Store.get("plan_done",{});d[k]=e.target.checked;Store.set("plan_done",d)}};
+    $("#planOut").onchange=e=>{const k=e.target.dataset.k;if(k){const d=Store.get("plan_done",{});d[k]=e.target.checked;Store.set("plan_done",d);Bus.emit("planchange")}};
     this.render();
   },
   cur(){const M=this.M,al=this.auto(M),sel=Store.get("plan_lvl","auto"),k=sel==="auto"?al:sel,P=PLAN[k];return{k,P,base:M===null?adj(P.def):Math.max(M,1),w:this.wk}},
   day(){const v=parseInt($("#daySel").value,10);return isNaN(v)?0:v},
   steps(){const{P,base,w}=this.cur(),d=P.days[Math.min(this.day(),P.days.length-1)],out=[];
-    d.ex(base,w).forEach(e=>{const n=e.s||1,num=!e.l&&(typeof e.r==="number"||/^\d+(–\d+)?$/.test(String(e.r))),goal=num?+String(e.r).match(/\d+/g).pop():(e.g!==undefined?e.g:null);
+    d.ex(base,w).map(V).forEach(e=>{const n=e.s||1,num=!e.l&&(typeof e.r==="number"||/^\d+(–\d+)?$/.test(String(e.r))),goal=num?+String(e.r).match(/\d+/g).pop():(e.g!==undefined?e.g:null);
       for(let i=1;i<=n;i++)out.push({t:e.t,i,n,txt:e.l||String(e.r),goal,auto:num,rest:secs(e.p)})});return out},
   markDone(){const{k,w}=this.cur(),d=Store.get("plan_done",{});d[k+"-"+w+"-"+this.day()]=true;Store.set("plan_done",d);this.render()},
   render(){
@@ -541,9 +591,9 @@ Modules.register({id:"plan",kind:"feature",name:"Trainingsplan",desc:"4-Wochen-P
     $("#planMax").textContent="Max: "+(M===null?"–":M);if(M!==null)$("#maxIn").value=M;
     $("#lvlHint").textContent=M===null?"Ohne Max-Test: Richtwerte für "+P.name:"Aus deinem Maximum ergibt sich: "+PLAN[al].name;
     $("#wkSeg").innerHTML=[0,1,2,3].map(i=>`<button data-w="${i}" class="${i===w?"on":""}">Woche ${i+1}</button>`).join("");
-    $("#planOut").innerHTML=`<p class="mu" style="margin:0 4px 10px"><b>${P.name}</b> · ${["Woche 1: Einstieg","Woche 2: Steigerung","Woche 3: Höhepunkt","Woche 4: Entlastung (Deload)"][w]}<br>${P.freq}</p>`+
+    $("#planOut").innerHTML=`<p class="mu" style="margin:0 4px 10px"><b>${P.name}</b> · ${["Woche 1: Einstieg","Woche 2: Steigerung","Woche 3: Höhepunkt","Woche 4: Entlastung (Deload)"][w]}<br>${P.freq}${Store.get("var","std")==="eng"?" · Variante Eng (−20 % Wdh.)":""}</p>`+
       P.days.map((d,i)=>{const key=k+"-"+w+"-"+i;return`<div class="card"><div class="row" style="justify-content:space-between"><b>${d.n}</b><label class="mu"><input type="checkbox" data-k="${key}" ${done[key]?"checked":""}> erledigt</label></div><div class="mu">${d.f}</div>`+
-      d.ex(base,w).map(e=>{const g=e.g!==undefined?e.g:typeof e.r==="number"?e.r:null;return`<div class="ex"><b>${e.t}</b><div class="mu">${e.l||e.s+" × "+e.r} · Pause ${e.p} · ${e.i}${e.note?"<br>"+e.note:""}</div>${g?`<button class="chip" data-g="${g}">Ziel ${g} setzen</button>`:""}</div>`}).join("")+"</div>"}).join("");
+      d.ex(base,w).map(V).map(e=>{const g=e.g!==undefined?e.g:typeof e.r==="number"?e.r:null;return`<div class="ex"><b>${e.t}</b><div class="mu">${e.l||e.s+" × "+e.r} · Pause ${e.p} · ${e.i}${e.note?"<br>"+e.note:""}</div>${g?`<button class="chip" data-g="${g}">Ziel ${g} setzen</button>`:""}</div>`}).join("")+"</div>"}).join("");
   }
 });
 
@@ -556,18 +606,19 @@ Modules.register({id:"history",kind:"feature",name:"Verlauf",desc:"Speichert Tra
   },
   render(){
     const l=Store.get("hist",[]);$("#total").textContent=l.reduce((a,s)=>a+s.reps,0)+" gesamt · Rekord "+Math.max(0,...l.map(s=>s.reps));
-    $("#histList").innerHTML=l.length?l.slice(0,50).map(s=>`<div class="item"><div><b>${s.reps}</b> <span class="mu">Wdh. · ${fmt(s.dur)} · ${s.mode==="cam"?"Kamera":"Touch"}${s.sets>1?" · "+s.sets+" Sätze":""}</span><div class="mu">${new Date(s.d).toLocaleString("de-DE",{dateStyle:"medium",timeStyle:"short"})}</div></div><div class="mu" style="text-align:right">${s.hrAvg?"Ø "+s.hrAvg+" bpm<br>max "+s.hrMax:""}</div></div>`).join(""):'<span class="mu">Noch keine Trainings.</span>';
+    $("#histList").innerHTML=l.length?l.slice(0,50).map(s=>`<div class="item"><div><b>${s.reps}</b> <span class="mu">Wdh. · ${fmt(s.dur)} · ${s.mode==="cam"?"Kamera":"Touch"}${s.sets>1?" · "+s.sets+" Sätze":""}${s.v==="eng"?" · eng":""}</span><div class="mu">${new Date(s.d).toLocaleString("de-DE",{dateStyle:"medium",timeStyle:"short"})}</div></div><div class="mu" style="text-align:right">${s.hrAvg?"Ø "+s.hrAvg+" bpm<br>max "+s.hrMax:""}</div></div>`).join(""):'<span class="mu">Noch keine Trainings.</span>';
   }
 });
 
 /* ---------- Modul: Körperdaten ---------- */
 Modules.register({id:"body",kind:"feature",name:"Körperdaten",desc:"BMI automatisch, Taille/Größe, Verlauf, Anpassung der Plan-Richtwerte",
-  init(){const d=Store.get("body",{});$("#bSex").value=d.sex||"";["H","W","C","A","T"].forEach(k=>{if(d[k])$("#b"+k).value=d[k];$("#b"+k).oninput=()=>this.show()});
+  init(){const d=Store.get("body",{});$("#bSex").value=d.sex||"";["H","W","C","A","T","Y"].forEach(k=>{if(d[k])$("#b"+k).value=d[k];$("#b"+k).oninput=()=>this.show()});
     $("#bSex").onchange=()=>this.show();$("#bSave").onclick=()=>this.save();this.show()},
-  read(){const g=k=>{const v=parseFloat(String($("#b"+k).value).replace(",","."));return v>0?v:null};return{sex:$("#bSex").value,H:g("H"),W:g("W"),C:g("C"),A:g("A"),T:g("T")}},
+  read(){const g=k=>{const v=parseFloat(String($("#b"+k).value).replace(",","."));return v>0?v:null};return{sex:$("#bSex").value,H:g("H"),W:g("W"),C:g("C"),A:g("A"),T:g("T"),Y:g("Y")}},
   show(){const d=this.read(),f=n=>n.toLocaleString("de-DE",{maximumFractionDigits:1}),o=[],b=d.H&&d.W?d.W/((d.H/100)**2):null;
     if(b)o.push("<b>BMI "+f(b)+"</b> ("+(b<18.5?"Untergewicht":b<25?"Normalgewicht":b<30?"Übergewicht":"Adipositas")+", WHO-Einteilung für Erwachsene)");
     if(d.T&&d.H)o.push("Taille/Größe: "+f(d.T/d.H));
+    if(d.Y)o.push("Geschätzter Maximalpuls: "+Math.round(d.sex==="w"?206-.88*d.Y:208-.7*d.Y)+" bpm (grobe Schätzung nach Tanaka bzw. Gulati)");
     if(d.W)o.push("Im Standard-Liegestütz bewegst du etwa 64 % deines Gewichts (≈ "+f(d.W*.64)+" kg). Gewichtsweste mit 5 bis 15 %: "+f(d.W*.05)+" bis "+f(d.W*.15)+" kg.");
     const ks=[["Gewicht","W","kg"],["Brust","C","cm"],["Oberarm","A","cm"],["Taille","T","cm"]],pv=Store.get("body_hist",[]).find(e=>ks.some(([n,k])=>d[k]&&e[k]&&e[k]!==d[k]));
     if(pv){const dl=ks.filter(([n,k])=>d[k]&&pv[k]&&d[k]!==pv[k]).map(([n,k,u])=>n+" "+(d[k]>pv[k]?"+":"")+f(d[k]-pv[k])+" "+u);o.push("Seit "+new Date(pv.d).toLocaleDateString("de-DE")+": "+dl.join(", "))}
@@ -589,20 +640,37 @@ const MEDALS=[
  {id:"day",n:"Zielstrebig",d:"Tagesziele",v:c=>c.dayN,t:[1,5,15,40]},
  {id:"max",n:"Maximum",d:"Max-Test-Wiederholungen",v:c=>c.max,t:[10,25,50,100]}];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const CUE={form:["Körper vom Kopf bis zu den Fersen gerade.","Ellenbogen etwa 45 Grad zum Rumpf.","Spanne Bauch und Gesäß an.","Schultern weg von den Ohren.","Hände unter den Schultern."],
- breath:["Atme beim Absenken ein und beim Hochdrücken aus.","Gleichmäßig atmen, nicht die Luft anhalten."],
- push:{calm:["Ruhig und kontrolliert.","Gleichmäßiges Tempo.","Gut so."],mot:["Los, du schaffst das!","Stark, weiter so!","Jede Wiederholung zählt!"],strict:["Konzentration! Saubere Technik!","Nicht nachlassen!","Keine halben Wiederholungen!"]}};
-Modules.register({id:"coach",kind:"feature",name:"Coach, Medaillen und Punkte",desc:"Regelbasiertes Feedback, Sprach-Coach, Tagesziel, Medaillen mit Punktesystem",
-  say(t,f){if(!f&&!Cfg.get("coach"))return;toast(t);if(Cfg.get("cvoice"))speak(t,true)},
+const S3=(c,m,s)=>({calm:c,mot:m,strict:s});
+const SAY={
+ start:S3(["Ruhig starten, Spannung aufbauen."],["Los geht's, du bist bereit!","Zeig, was in dir steckt!"],["Position halten. Los.","Saubere Technik ab der ersten Wiederholung."]),
+ early:S3(["Schöner Rhythmus."],["Guter Start, weiter so!","Das läuft!"],["Tempo halten. Körperspannung prüfen."]),
+ half:S3(["Halbzeit. Ruhig weiteratmen."],["Halbzeit, stark!","Die Hälfte hast du, jetzt dranbleiben!"],["Halbzeit. Jetzt nicht nachlassen."]),
+ push:S3(["Gleichmäßig weiter.","Ruhig und kontrolliert."],["Weiter so, stark!","Jede Wiederholung zählt!","Du hast mehr drauf, als du denkst!"],["Nicht nachlassen!","Konzentration, saubere Technik!"]),
+ last3:S3(["Noch drei. Bleib bei dir."],["Noch drei, zieh durch!","Die letzten drei, hol sie dir!"],["Noch drei. Saubere Ausführung."]),
+ last1:S3(["Noch eine. Sauber zu Ende."],["Noch eine, hol sie dir!"],["Noch eine. Keine halbe Wiederholung."]),
+ goal:S3(["Ziel erreicht. Gut gemacht."],["Ziel erreicht, stark!","Geschafft, richtig stark!"],["Ziel erreicht. Weiter so."]),
+ bonus:S3(["Eine zusätzliche Wiederholung."],["Bonus-Wiederholung, extra stark!"],["Über dem Ziel. Sauber bleiben."]),
+ slow:S3(["Das Tempo sinkt. Atme ruhig, halte die Spannung."],["Tempo sinkt, atme durch und bleib dran!"],["Tempo fällt. Körper gerade, weiter."]),
+ fast:S3(["Etwas langsamer, kontrolliert absenken."],["Langsamer absenken, so wirkt jede Wiederholung mehr!"],["Zu schnell. Kontrolliert absenken."]),
+ hot:S3(["Dein Puls ist sehr hoch. Atme ruhig, mach bei Bedarf Pause."],["Puls sehr hoch. Atme ruhig und hör auf deinen Körper."],["Puls sehr hoch. Bei Bedarf Pause machen."]),
+ rest:S3(["Gleich geht es weiter. Atme tief durch."],["Gleich geht's weiter, du bist bereit!"],["Gleich weiter. Position einnehmen."]),
+ setok:S3(["Satz geschafft."],["Satz geschafft, stark!"],["Satz erfüllt."]),
+ up:S3(["{n} mehr als zuletzt."],["Stark: {n} mehr als beim letzten Mal!"],["{n} mehr als zuletzt. Weiter steigern."]),
+ back:S3(["Schön, dass du wieder da bist."],["Willkommen zurück, jetzt legst du los!"],["Pause vorbei. Zurück ins Training."])};
+const CUE={form:["Körper vom Kopf bis zu den Fersen gerade.","Ellenbogen etwa 45 Grad zum Rumpf.","Spanne Bauch und Gesäß an.","Schultern weg von den Ohren.","Hände unter den Schultern."],breath:["Atme beim Absenken ein und beim Hochdrücken aus.","Gleichmäßig atmen, nicht die Luft anhalten."]};
+Modules.register({id:"coach",kind:"feature",name:"Coach, Medaillen und Punkte",desc:"Aktiver Trainer: tempo-, puls- und verlaufsbasiertes Feedback, Tagesziel, Medaillen, Punkte",
+  line(k){return pick(SAY[k][Cfg.get("vstyle")]||SAY[k].mot)},
+  cue(m,o){const c=Cfg.get("coach"),v=Cfg.get("vcoach")!=="off";if(c||o)toast(m);if((c&&Cfg.get("cvoice"))||v||o)speak(m,true)},
   vc(t){if(Cfg.get("vcoach")!=="off")speak(t,true)},
   flag(k,fn){const f=Store.get("flags",{});fn(f);Store.set("flags",f)},
   ctx(){const h=Store.get("hist",[]),f=Store.get("flags",{}),days=[...new Set(h.map(s=>new Date(s.d).toDateString()))];let streak=0;const d=new Date();
     if(!days.includes(d.toDateString()))d.setDate(d.getDate()-1);while(days.includes(d.toDateString())){streak++;d.setDate(d.getDate()-1)}
     return{sessions:h.length,total:h.reduce((a,s)=>a+s.reps,0),bestSet:Math.max(0,...h.map(s=>s.best||s.reps)),streak,plans:f.plans||0,dayN:f.dayN||0,max:Math.max(f.lastMax||0,Store.get("plan_max",0)||0)}},
   points(){const c=this.ctx(),got=Store.get("medals",{});let p=c.total+10*c.sessions+25*c.plans+30*c.dayN;MEDALS.forEach(m=>{for(let i=0;i<(got[m.id]||0);i++)p+=TP[i]});return p},
+  teaser(){const c=this.ctx(),got=Store.get("medals",{});let b=null;MEDALS.forEach(m=>{const t=got[m.id]||0,nt=m.t[t];if(nt){const r=(nt-m.v(c))/nt;if(!b||r<b.r)b={r,left:nt-m.v(c),m,tier:TIERS[t]}}});return b&&b.r<.5?"Noch "+b.left+" bis "+b.m.n+" "+b.tier+".":""},
   check(silent){const c=this.ctx(),got=Store.get("medals",{});let n=0;
     MEDALS.forEach(m=>{const v=m.v(c),t=m.t.filter(x=>v>=x).length,old=got[m.id]||0;
-      if(t>old){got[m.id]=t;if(!silent){let pts=0;for(let i=old;i<t;i++)pts+=TP[i];setTimeout(()=>{this.say("Medaille: "+m.n+" "+TIERS[t-1]+" "+TI[t-1]+" (+"+pts+" Punkte)",true);navigator.vibrate&&navigator.vibrate([80,40,80])},2800+n*3500);n++}}});
+      if(t>old){got[m.id]=t;if(!silent){let pts=0;for(let i=old;i<t;i++)pts+=TP[i];setTimeout(()=>{this.cue("Medaille: "+m.n+" "+TIERS[t-1]+" "+TI[t-1]+" (+"+pts+" Punkte)",true);navigator.vibrate&&navigator.vibrate([80,40,80])},2800+n*3500);n++}}});
     Store.set("medals",got);this.render()},
   render(){const c=this.ctx(),got=Store.get("medals",{}),p=this.points();let ri=0;RANKS.forEach((r,i)=>{if(p>=r[1])ri=i});
     const nx=RANKS[ri+1],pc=nx?(p-RANKS[ri][1])/(nx[1]-RANKS[ri][1]):1;
@@ -610,30 +678,87 @@ Modules.register({id:"coach",kind:"feature",name:"Coach, Medaillen und Punkte",d
       MEDALS.map(m=>{const t=got[m.id]||0,nt=m.t[t];return`<div class="item"><div><b style="font-size:15px">${t?TI[t-1]:"🔒"} ${m.n}${t?" · "+TIERS[t-1]:""}</b><div class="mu">${m.d}${nt?": nächste Stufe bei "+nt+" (jetzt "+m.v(c)+")":": alle Stufen erreicht"}</div></div></div>`}).join("")+
       '<p class="mu" style="margin:10px 0 0">Punkte: 1 pro Wiederholung, +10 pro Training, +25 pro Planeinheit, +30 pro Tagesziel, dazu Bonus je Medaille (50/100/200/400).</p>'},
   init(){
-    Bus.on("setstart",()=>{this.ts=[];this.warned=false;this.best=Math.max(0,...Store.get("hist",[]).map(s=>s.best||s.reps));
-      const m=Cfg.get("vcoach");if(m==="off")return;const st=App.tm==="plan"?App.steps[App.pi]:null;
-      this.vc((st?"Satz "+st.i+" von "+st.n+(st.goal?", "+st.goal+" Wiederholungen. ":". "):"")+(m==="active"?pick(CUE.form)+" ":"")+pick(CUE.push[Cfg.get("vstyle")]))});
-    Bus.on("reststart",()=>{if(Cfg.get("vcoach")!=="off")setTimeout(()=>this.vc(pick(Math.random()<.5?CUE.breath:CUE.form)),1200)});
+    Bus.on("hr",b=>{this.hr=b});
+    Bus.on("setstart",()=>{this.ts=[];this.warned={};this.best=Math.max(0,...Store.get("hist",[]).map(s=>s.best||s.reps));
+      const m=Cfg.get("vcoach");if(this.wk!==App.t0){this.wk=App.t0;const l=Store.get("hist",[])[0];if(l&&(Date.now()-l.d)/864e5>=4&&!App.test)this.cue(this.line("back"))}
+      if(m==="off")return;const st=App.tm==="plan"?App.steps[App.pi]:null;
+      this.vc((st?"Satz "+st.i+" von "+st.n+(st.goal?", "+st.goal+" Wiederholungen. ":". "):"")+(m==="active"?pick(CUE.form)+" ":"")+this.line("start"))});
+    Bus.on("reststart",()=>{this.hr0=this.hr||null;if(Cfg.get("vcoach")!=="off")setTimeout(()=>this.vc(pick(Math.random()<.5?CUE.breath:CUE.form)),2500)});
+    Bus.on("restwarn",()=>{if(Cfg.get("vcoach")==="off")return;if(this.hr&&this.hr0&&this.hr<this.hr0-3)this.cue("Puls von "+this.hr0+" auf "+this.hr+" gesunken. Bereit für den nächsten Satz.");else this.cue(this.line("rest"))});
     Bus.on("rep",()=>{if(!App.running||App.test)return;const t=this.ts,n=App.reps;t.push(Date.now());
-      const st=App.tm==="plan"?App.steps[App.pi]:null,g=st?st.goal:Cfg.get("goal");
-      if(g&&n===g&&!st)this.say("Ziel erreicht! Stark!");
-      else if(g&&g>=6&&n===Math.ceil(g/2))this.say("Halbzeit, weiter so!");
-      else if(g&&g>=8&&g-n===3)this.say("Noch drei, zieh durch!");
-      else if(!this.warned&&n>=6){const a=(t[2]-t[0])/2,b=(t[n-1]-t[n-3])/2;if(b>a*1.6){this.warned=true;this.say("Dein Tempo sinkt. Halte die Körperspannung und atme gleichmäßig.")}}
-      else if(this.best>=5&&n===this.best+1)this.say("Neuer Satz-Rekord: "+n+" Wiederholungen!");
-      else if(Cfg.get("vcoach")==="active"&&n%5===0)this.vc(pick(CUE.push[Cfg.get("vstyle")]));
-      this.dayCheck()});
-    Bus.on("setdone",o=>{if(o.st&&o.st.goal)this.say(o.reps>=o.st.goal?"Satz geschafft!":"Gut gekämpft: "+o.reps+" von "+o.st.goal+".")});
-    Bus.on("session",s=>{const h=Store.get("hist",[]),prev=h[1];let m;
-      if(!prev)m="Starker Start: "+s.reps+" Wiederholungen.";else{const d=s.reps-prev.reps;m=d>0?"Stark: "+d+" mehr als beim letzten Mal.":d<0?"Etwas weniger als zuletzt. Erholung gehört zum Fortschritt.":"Genau wie zuletzt. Konstanz zahlt sich aus."}
+      const st=App.tm==="plan"?App.steps[App.pi]:null,g=st?st.goal:Cfg.get("goal"),act=Cfg.get("vcoach")==="active",W=this.warned;let m=null;
+      if(g&&n===g&&!st)m=this.line("goal");
+      else if(g&&n===g+1&&!st)m=this.line("bonus");
+      else if(g&&g>=6&&n===Math.ceil(g/2))m=this.line("half");
+      else if(g&&g>=8&&g-n===3)m=this.line("last3");
+      else if(g&&g>=4&&g-n===1)m=this.line("last1");
+      else if(n>=4&&!W.slow&&(t[n-1]-t[n-2])>((t[2]-t[0])/2)*1.7){W.slow=1;m=this.line("slow")}
+      else if(n>=5&&!W.fast&&t[n-1]-t[n-4]<2400){W.fast=1;m=this.line("fast")}
+      else if(!W.hot&&this.hr>.92*hrMax()){W.hot=1;m=this.line("hot")}
+      else if(this.best>=5&&n===this.best+1)m="Neuer Satz-Rekord: "+n+" Wiederholungen!";
+      else if(act&&n===3)m=this.line("early");
+      else if(act&&n%5===0)m=this.line("push");
+      if(m)this.cue(m);this.dayCheck()});
+    Bus.on("setdone",o=>{const g=o.st&&o.st.goal,pv=App.setlog.length>1?App.setlog[App.setlog.length-2]:null;
+      let m=g?(o.reps>=g?this.line("setok"):"Gut gekämpft: "+o.reps+" von "+g+"."):o.reps+" Wiederholungen geschafft.";
+      if(pv!==null&&o.reps>pv)m+=" "+(o.reps-pv)+" mehr als im Satz davor.";this.cue(m)});
+    Bus.on("session",s=>{const h=Store.get("hist",[]),pv=h[1];let m;
+      if(!pv)m="Starker Start: "+s.reps+" Wiederholungen.";else{const d=s.reps-pv.reps;m=d>0?this.line("up").replace("{n}",d):d<0?"Etwas weniger als zuletzt. Erholung gehört zum Fortschritt.":"Genau wie zuletzt. Konstanz zahlt sich aus."}
       const st=this.ctx().streak;if(st>=2)m+=" "+st+" Tage in Folge.";
-      this.dayCheck();this.check();const p=this.points(),d=p-Store.get("pts_last",p);Store.set("pts_last",p);m+=" +"+d+" Punkte.";setTimeout(()=>this.say(m),1500)});
-    Bus.on("plandone",()=>{this.flag("plans",f=>f.plans=(f.plans||0)+1);setTimeout(()=>this.say("Einheit abgeschlossen. Stark durchgezogen!"),800);this.check()});
-    Bus.on("maxtest",n=>{this.flag("max",f=>{f.lastMax=Math.max(f.lastMax||0,n)});this.say("Maximum: "+n+" Wiederholungen.",true);this.check()});
+      this.dayCheck();this.check();const p=this.points(),d=p-Store.get("pts_last",p);Store.set("pts_last",p);m+=" +"+d+" Punkte. "+this.teaser();setTimeout(()=>this.cue(m.trim()),1500)});
+    Bus.on("plandone",()=>{this.flag("plans",f=>f.plans=(f.plans||0)+1);let sum=0,tot=0,all=true;
+      App.steps.forEach((x,i)=>{if(x.goal){tot+=x.goal;const r=App.setlog[i]||0;sum+=Math.min(r,x.goal);if(r<x.goal)all=false}});
+      let m="Einheit abgeschlossen. Stark durchgezogen!";if(tot){if(all)m+=" Alle Ziele erreicht: nächste Woche kannst du steigern.";else if(sum/tot<.8)m+=" Du lagst unter den Zielen. Wiederhole die Einheit oder prüfe die Zählung."}
+      setTimeout(()=>this.cue(m),800);this.check()});
+    Bus.on("maxtest",n=>{this.flag("max",f=>{f.lastMax=Math.max(f.lastMax||0,n)});this.cue("Maximum: "+n+" Wiederholungen.",true);this.check()});
     this.check(true);if(Store.get("pts_last",null)===null)Store.set("pts_last",this.points());
   },
   dayCheck(){const d=Cfg.get("day");if(!d)return;const tot=dayProg(),k=new Date().toDateString();
-    if(tot>=d&&Store.get("dayhit_d","")!==k){Store.set("dayhit_d",k);this.flag("day",f=>f.dayN=(f.dayN||0)+1);const r=Cfg.get("reward");this.say("Tagesziel geschafft!"+(r?" Deine Belohnung: "+r+".":""),true);this.check()}}
+    if(tot>=d&&Store.get("dayhit_d","")!==k){Store.set("dayhit_d",k);this.flag("day",f=>f.dayN=(f.dayN||0)+1);const r=Cfg.get("reward");this.cue("Tagesziel geschafft!"+(r?" Deine Belohnung: "+r+".":""),true);this.check()}}
+});
+
+/* ---------- Modul: Termine und Erinnerung ---------- */
+Modules.register({id:"sched",kind:"feature",name:"Termine und Erinnerung",desc:"Nächste Einheit, Trainingstage, Uhrzeit, Benachrichtigung",
+  DN:["So","Mo","Di","Mi","Do","Fr","Sa"],
+  days(){return Store.get("sch_days",[1,3,5])},time(){return Store.get("sch_time","18:00")},on(){return Store.get("sch_on",true)},
+  next(){const[h,m]=this.time().split(":").map(Number),ds=this.days(),now=new Date();for(let i=0;i<8;i++){const d=new Date(now);d.setDate(now.getDate()+i);d.setHours(h,m,0,0);if(ds.includes(d.getDay())&&d>now)return d}return null},
+  nsess(){const pm=PM();if(!pm||!pm.cur)return null;const{k,P,w}=pm.cur(),done=Store.get("plan_done",{});for(let i=0;i<P.days.length;i++)if(!done[k+"-"+w+"-"+i])return{i,n:P.days[i].n,w};return{i:-1,w}},
+  render(){
+    const n=this.next(),s=this.nsess(),now=new Date(),t0=new Date().setHours(0,0,0,0),[h,m]=this.time().split(":").map(Number);
+    const due=this.days().includes(now.getDay())&&!Store.get("hist",[]).some(x=>x.d>=t0)&&now>new Date(now).setHours(h,m,0,0);
+    const name=!s?"":s.i>=0?s.n+" · Woche "+(s.w+1):s.w<3?"Woche "+(s.w+1)+" abgeschlossen":"Zyklus abgeschlossen: neuer Max-Test";
+    let big,sub;
+    if(due){big="Heute fällig";sub=name}
+    else if(n){const hh=Math.round((n-now)/36e5);big=n.toLocaleDateString("de-DE",{weekday:"short",day:"numeric",month:"short"})+" · "+this.time()+" Uhr";sub=name+" · in "+(hh<24?hh+" Std.":Math.round(hh/24)+" Tg.")}
+    else{big="Keine Trainingstage gewählt";sub="Wähle unten deine Tage."}
+    $("#nextTxt").textContent=big;$("#nextSub").textContent=sub;
+    $("#nextLine").textContent=due?"Heute fällig":n?"Nächste: "+n.toLocaleDateString("de-DE",{weekday:"short"})+" "+this.time():"";
+    $("#dayChips").innerHTML=[1,2,3,4,5,6,0].map(d=>`<button data-d="${d}" class="${this.days().includes(d)?"on":""}">${this.DN[d]}</button>`).join("");
+    $("#schOn").checked=this.on();$("#schTime").value=this.time();
+    let hint="Benachrichtigungen werden vom Browser nicht unterstützt";
+    if(window.AndroidNotify){try{hint=AndroidNotify.hasPermission()?"Auch bei geschlossener App":"Berechtigung fehlt: Schalter aus- und wieder einschalten"}catch(e){}}
+    else if(window.Notification)hint=Notification.permission==="granted"?"Nur bei geöffneter Seite (in der APK auch bei geschlossener App)":"Berechtigung wird beim Einschalten abgefragt";
+    $("#notiHint").textContent=hint;
+  },
+  perm(){if(window.AndroidNotify){try{if(!AndroidNotify.hasPermission())AndroidNotify.requestPermission()}catch(e){}}else if(window.Notification&&Notification.permission==="default"){try{Notification.requestPermission().then(()=>this.render())}catch(e){}}},
+  arm(){
+    clearTimeout(this.tm);const N=window.AndroidNotify,ds=this.days();
+    if(N){try{N.cancelAll()}catch(e){}}
+    if(!this.on()||!ds.length)return;
+    if(N){try{if(N.hasPermission()){const[h,m]=this.time().split(":").map(Number);ds.forEach(wd=>{const d=new Date();d.setHours(h,m,0,0);d.setDate(d.getDate()+(wd-d.getDay()+7)%7);if(d<=new Date())d.setDate(d.getDate()+7);N.schedule(wd+1,String(d.getTime()),"OIXII · Zeit fürs Training","Deine nächste Einheit wartet.")})}}catch(e){}}
+    const n=this.next();if(n){const ms=n-Date.now();if(ms<2147483647)this.tm=setTimeout(()=>this.fire(),ms)}
+  },
+  fire(){const s=this.nsess(),t="Zeit fürs Training"+(s&&s.i>=0?": "+s.n:"");
+    try{if(!window.AndroidNotify&&window.Notification&&Notification.permission==="granted")new Notification("OIXII",{body:t})}catch(e){}
+    toast(t);beep(900,.2);this.render();this.arm()},
+  init(){
+    $("#dayChips").onclick=e=>{const d=e.target.dataset.d;if(d===undefined)return;const a=this.days(),v=+d,i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);Store.set("sch_days",a);this.perm();this.render();this.arm()};
+    $("#schTime").onchange=e=>{Store.set("sch_time",e.target.value||"18:00");this.render();this.arm()};
+    $("#schOn").onchange=e=>{Store.set("sch_on",e.target.checked);if(e.target.checked)this.perm();this.render();this.arm()};
+    Bus.on("planchange",()=>this.render());Bus.on("session",()=>setTimeout(()=>this.render(),150));
+    document.addEventListener("click",()=>{if(this.on()&&!Store.get("noti_asked",false)){Store.set("noti_asked",true);this.perm()}},{once:true});
+    this.render();this.arm();
+  }
 });
 
 /* ---------- Modul: Backup und Import ---------- */
