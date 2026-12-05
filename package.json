@@ -1,0 +1,34 @@
+{
+  "name": "pushup-app",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Pushup – Liegestütz-Zähler mit Kamera, Plan und Pulssensor (Web, PWA, Android)",
+  "scripts": {
+    "vendor": "node scripts/vendor.mjs",
+    "build": "esbuild native/plugins.js --bundle --format=iife --minify --outfile=www/native.js",
+    "single": "node scripts/single.mjs",
+    "setup": "npm run vendor && npm run build && npx cap add android && node scripts/patch-android.mjs && npx capacitor-assets generate --android && npx cap sync android",
+    "sync": "npm run build && npx cap sync android",
+    "apk": "npm run sync && node scripts/gradle.mjs",
+    "open": "npx cap open android",
+    "serve": "npx http-server www -p 8080 -c-1"
+  },
+  "dependencies": {
+    "@capacitor-community/bluetooth-le": "^7.0.0",
+    "@capacitor-community/keep-awake": "^7.0.0",
+    "@capacitor-community/text-to-speech": "^6.0.0",
+    "@capacitor/android": "^7.0.0",
+    "@capacitor/app": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/filesystem": "^7.0.0",
+    "@capacitor/local-notifications": "^7.0.0",
+    "@capacitor/preferences": "^7.0.0",
+    "@capacitor/share": "^7.0.0",
+    "@mediapipe/tasks-vision": "0.10.14"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.0.0",
+    "esbuild": "^0.25.0"
+  }
+}

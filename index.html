@@ -1,71 +1,99 @@
 <!doctype html>
-<html lang="de"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0b1114"><title>Pushup</title>
-<link id="fav" rel="icon" href="data:,"><link id="ati" rel="apple-touch-icon" href="data:,">
-<style>
-:root{--bg:#0b1114;--cd:#141c21;--tx:#e8f1f0;--mu:#8ea3a6;--ln:#26343a;--ac:#2fe0b4}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.4 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 calc(64px + env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;gap:10px;padding:10px 14px}header .logo{width:34px;height:34px}header b{flex:1;font-size:18px}
-#hrPill{color:#ff6b7d;font-weight:700}.tab{display:none;padding:0 14px 14px}.tab.on{display:block}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--cd);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;background:none;border:0;color:var(--mu);padding:12px 2px;font:inherit;font-size:12px}nav button.on{color:var(--ac);font-weight:700}
-.card,.item{background:var(--cd);border:1px solid var(--ln);border-radius:14px;padding:12px;margin:10px 0}
-.item{display:flex;justify-content:space-between;align-items:center;gap:10px}.mu,small{color:var(--mu)}
-.seg{display:flex;gap:6px;margin:8px 0}.seg button{flex:1;padding:9px;border-radius:10px;border:1px solid var(--ln);background:var(--cd);color:var(--tx);font:inherit}
-.seg button.on{background:var(--ac);color:#04221b;font-weight:700}.lock{opacity:.5;pointer-events:none}
-button,select,input{font:inherit}.btn,#go,#aux,#maxSave,#maxTest,#hrBtn,#exp,#imp,#clr,#ackBtn,#resGo,#resSave,#resDrop{padding:10px 14px;border-radius:12px;border:1px solid var(--ln);background:var(--cd);color:var(--tx)}
-#go{background:var(--ac);color:#04221b;font-weight:700;font-size:18px;flex:2}#go.stop{background:#ff6b7d}#aux{flex:1}.btn.sm{padding:6px 10px}
-input,select{background:#0e1519;color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:9px;width:100%}input[type=checkbox]{width:auto}
-#gate{position:fixed;inset:0;z-index:9;background:var(--bg);overflow:auto;padding:20px}#ackBtn:disabled{opacity:.4}
-#camBox{position:relative;margin:8px 0}#vid{width:100%;max-height:30vh;border-radius:14px;background:#000;object-fit:cover;transform:scaleX(-1)}
-#near{position:absolute;left:8px;top:8px;background:#000a;padding:3px 8px;border-radius:8px;font-size:12px}
-#bar{position:relative;height:10px;background:var(--ln);border-radius:6px;margin:8px 0}#bar #fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--ac);border-radius:6px}
-#bar.dn #fill{background:#ffb347}#mkD,#mkU{position:absolute;top:-3px;width:3px;height:16px;background:#fff}
-#pad{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:28vh;border-radius:18px;background:var(--cd);border:1px solid var(--ln);transition:transform .1s;user-select:none}
-#pad.tap{border-color:var(--ac)}#pad.pop{animation:p .25s}@keyframes p{50%{transform:scale(1.03)}}#reps{font-size:84px;font-weight:800;line-height:1}
-#proxInd{font-size:12px;color:var(--mu)}#proxInd.near{color:var(--ac)}.row{display:flex;gap:8px;align-items:center;margin:8px 0}.stats{display:flex;justify-content:space-around;margin:8px 0;text-align:center}
-.stats b{display:block;font-size:20px}#minus,#plus{width:48px;height:48px;border-radius:50%;border:1px solid var(--ln);background:var(--cd);color:var(--tx);font-size:22px}
-#toast{display:none;position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#000d;padding:10px 16px;border-radius:12px;z-index:10}
-#resume{margin:10px 0}.set{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--ln)}.set .lb{display:block}.grp{margin-top:14px;color:var(--ac);font-weight:700}
-.exr{display:flex;justify-content:space-between;padding:4px 0}.exr.hd{color:var(--mu)}#kProgB{height:8px;background:var(--ln);border-radius:6px}#kProg{height:100%;width:0;background:var(--ac);border-radius:6px}
-#chart{width:100%;height:120px}h2{margin:16px 0 4px}
-</style></head><body>
-<div id="gate" hidden><h2 data-l="Wichtiger Haftungsausschluss|Important disclaimer"></h2><ul id="discA"></ul>
-<label class="row"><input type="checkbox" id="ack"><span data-l="Ich habe alles gelesen und akzeptiere es.|I have read and accept everything."></span></label>
-<button id="ackBtn" disabled data-l="Weiter|Continue"></button></div>
-<header><img class="logo" alt=""><b>Pushup</b><span id="hrPill"></span></header>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d10">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Pushup</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" id="fav">
+<link rel="apple-touch-icon" id="ati">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
 
+<div class="gate" id="gate" hidden><div>
+  <div class="brand" style="margin-bottom:12px"><img class="logo" alt=""><h1 data-l="Wichtiger Hinweis|Important notice"></h1></div>
+  <p class="warn"><b data-l="Bitte lies den Haftungsausschluss vollständig.|Please read the disclaimer in full."></b> <span data-l="Die Nutzung dieser App ist nur nach Zustimmung möglich.|You can only use this app after accepting it."></span></p>
+  <ul class="disc" id="discA"></ul>
+  <label class="row" style="margin:16px 0"><input type="checkbox" id="ack" style="width:24px;height:24px;accent-color:var(--ac);flex:none"><span data-l="Ich habe den Haftungsausschluss gelesen, verstanden und akzeptiere ihn. Ich nutze die App auf eigene Gefahr.|I have read, understood and accept the disclaimer. I use this app at my own risk."></span></label>
+  <button class="btn" id="ackBtn" disabled style="width:100%" data-l="Weiter|Continue"></button>
+</div></div>
+
+<main>
 <section class="tab on" id="t-train">
-<div id="resume" class="card" hidden><div id="resTxt"></div><div class="row"><button id="resGo" data-l="Fortsetzen|Resume"></button><button id="resSave" data-l="Speichern|Save"></button><button id="resDrop" data-l="Verwerfen|Discard"></button></div></div>
-<div class="seg" id="typeSeg"><button data-y="free" data-l="Freies Training|Free training"></button><button data-y="plan" data-l="Nach Plan|By plan"></button></div>
-<div class="seg" id="modeSeg"><button data-m="cam" data-l="Kamera|Camera"></button><button data-m="touch" data-l="Nase/Touch|Nose/touch"></button></div>
-<div id="pinfo" class="card" hidden><small id="pTag"></small><div><b id="pUnit"></b></div><div id="pEx"></div><div id="pSet"></div></div>
-<div id="camBox"><video id="vid" playsinline muted autoplay></video><div id="near"></div></div>
-<div id="bar"><i id="fill"></i><i id="mkD"></i><i id="mkU"></i></div><div id="proxInd" hidden></div>
-<div id="pad"><div id="reps">0</div><div id="sub" class="mu"></div></div>
-<div class="row"><button id="minus">−</button><button id="go" data-l="Start|Start"></button><button id="aux" hidden></button><button id="plus">+</button></div>
-<div class="stats"><div><b id="tm">0:00</b><small data-l="Zeit|Time"></small></div><div><b id="hr">–</b><small id="hrz"></small></div><div><b id="hrAvg">–</b><small data-l="Ø Puls|Avg HR"></small></div><div><b id="total">0</b></div></div>
-<div class="row"><button id="hrBtn">♥</button><select id="devSel"></select></div></section>
+  <header><div class="brand"><img class="logo" alt=""><h1>Pushup</h1></div><span class="pill" id="hrPill">♥ –</span></header>
+  <div class="segs">
+    <div class="seg" id="typeSeg"><button data-y="free" data-l="Frei|Free"></button><button data-y="plan" data-l="Plan|Plan"></button></div>
+    <div class="seg" id="modeSeg"><button data-m="cam" data-l="Kamera|Camera"></button><button data-m="touch" data-l="Touch|Touch"></button></div>
+  </div>
+  <div class="pinfo" id="pinfo" hidden><div><small id="pTag"></small><b id="pUnit"></b><span id="pEx"></span></div><div id="pSet"></div></div>
+  <div class="count" id="pad"><div class="pxi" id="proxInd" hidden></div><div id="reps">0</div><div id="sub"></div><button class="adj" id="minus" aria-label="-1">−1</button><button class="adj" id="plus" aria-label="+1">+1</button></div>
+  <div class="cam" id="camBox"><video id="vid" playsinline muted></video>
+    <div class="barw"><div class="bar" id="bar"><div class="fill" id="fill"></div><span class="mk" id="mkU"></span><span class="mk" id="mkD"></span></div>
+    <div class="barl"><span data-l="Oben|Up"></span><b id="near"></b><span data-l="Unten|Down"></span></div></div></div>
+  <div class="stats"><div><b id="tm">0:00</b><span data-l="Zeit|Time"></span></div><div class="h"><b id="hr">–</b><span id="hrz" data-l="Puls|Heart rate"></span></div><div class="h"><b id="hrAvg">–</b><span data-l="Ø Puls|Avg HR"></span></div></div>
+  <div class="btns"><button class="btn" id="go"></button><button class="btn ghost" id="aux" hidden></button></div>
+  <div class="hrrow"><select id="devSel" aria-label="HR"></select><button class="btn ghost sm" id="hrBtn"></button></div>
+</section>
 
-<section class="tab" id="t-plan"><div id="planNext"></div>
-<div class="card"><label data-l="Niveau|Level"></label><select id="lvl"><option value="auto">Auto</option><option value="beg">Anfänger</option><option value="trn">Trainiert</option><option value="spo">Sportler</option><option value="pro">Profi</option></select><small id="lvlHint"></small>
-<div class="row"><input id="maxIn" type="number" min="0" max="300" inputmode="numeric"><button id="maxSave" data-l="Speichern|Save"></button></div><button id="maxTest" data-l="Max-Test starten|Start max test"></button><div id="maxH"></div></div>
-<div class="card"><b id="planMax"></b> · <span id="planFreq"></span><div class="seg" id="wkSeg"></div><div id="planOut"></div></div>
-<h2 data-l="Wissenschaft|Science"></h2><div id="sciList"></div></section>
+<section class="tab" id="t-plan">
+  <header><h1 data-l="Plan|Plan"></h1><span class="pill" id="planMax">Max –</span></header>
+  <div id="planNext"></div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><h2 style="margin:0" data-l="Niveau|Level"></h2><select id="lvl"><option value="auto" data-l="Automatisch|Automatic"></option><option value="beg" data-l="Anfänger|Beginner"></option><option value="trn" data-l="Trainiert|Trained"></option><option value="spo" data-l="Sportler|Athlete"></option><option value="pro" data-l="Profi|Pro"></option></select></div>
+    <div class="mu" id="lvlHint" style="margin:6px 0 10px"></div>
+    <div class="seg" id="wkSeg"></div>
+    <div class="mu" id="planFreq" style="margin-top:8px"></div>
+  </div>
+  <div id="planOut"></div>
+  <details class="card"><summary data-l="Maximum und Max-Test|Maximum and max test"></summary>
+    <p class="mu" data-l="Der Plan richtet sich nach deiner maximalen Zahl sauberer Liegestütze am Stück. Ohne Angabe nutzt die App Richtwerte für das gewählte Niveau.|The plan is based on your maximum number of clean push-ups in one set. Without it, the app uses reference values for the selected level."></p>
+    <div class="row"><input type="number" id="maxIn" min="0" max="300" inputmode="numeric"><button class="btn ghost sm" id="maxSave" data-l="Speichern|Save"></button></div>
+    <button class="btn ghost" id="maxTest" style="width:100%;margin-top:10px" data-l="Max-Test mit der App starten|Start max test with the app"></button>
+    <p class="mu" style="margin-bottom:0" data-l="Ausgeruht und aufgewärmt testen. Körper gerade, Ellenbogen etwa 45° zum Rumpf, Brust fast bis zum Boden, Arme oben ganz strecken. Beenden, sobald die Technik bricht. Höchstens alle 4 bis 6 Wochen. Bei Schmerzen sofort abbrechen.|Test rested and warmed up. Body straight, elbows about 45° to the torso, chest almost to the floor, arms fully extended at the top. Stop as soon as form breaks. At most every 4 to 6 weeks. Stop immediately if anything hurts."></p>
+  </details>
+  <details class="card"><summary data-l="Sportwissenschaftliche Grundlagen|Training science"></summary>
+    <ul class="disc mu" id="sciList"></ul></details>
+</section>
 
-<section class="tab" id="t-hist"><div class="card"><b id="kWeek">0</b> <small id="kWeekL"></small><div id="kProgB" hidden><div id="kProg"></div></div>
-<div class="stats"><div><b id="kStreak">0</b><small data-l="Serie|Streak"></small></div><div><b id="kRec">0</b><small data-l="Rekord|Record"></small></div></div></div>
-<svg id="chart" viewBox="0 0 320 120"></svg><div id="exCard" class="card" hidden><div id="exList"></div></div>
-<div id="histList"></div><button id="clr" data-l="Löschen|Delete"></button></section>
+<section class="tab" id="t-hist">
+  <header><h1 data-l="Verlauf|History"></h1><span class="pill" id="total">0</span></header>
+  <div class="kpi"><div><b id="kWeek">0</b><span id="kWeekL"></span><div class="prog" id="kProgB"><i id="kProg"></i></div></div><div><b id="kStreak">0</b><span data-l="Wochen-Serie|Week streak"></span></div><div><b id="kRec">0</b><span data-l="Bester Satz|Best set"></span></div></div>
+  <div class="card"><h2 data-l="Wochenvolumen|Weekly volume"></h2><svg id="chart" viewBox="0 0 320 118" role="img"></svg><div class="maxh" id="maxH"></div></div>
+  <div class="card" id="exCard"><h2 data-l="Übungen · 4 Wochen|Exercises · 4 weeks"></h2><div id="exList"></div></div>
+  <div class="card" id="histList"></div>
+  <div class="trio"><button class="btn ghost" id="exp" data-l="⤓ Export|⤓ Export"></button><button class="btn ghost" id="imp" data-l="⤒ Import|⤒ Import"></button><button class="btn ghost" id="clr" data-l="Löschen|Delete"></button></div>
+  <input type="file" id="impF" accept="application/json,.json" hidden>
+</section>
 
-<section class="tab" id="t-set"><div id="setList"></div>
-<div class="card"><select id="devSel2"></select><div id="devHow"></div><small id="btNote"></small></div>
-<div class="row"><button id="exp" data-l="Export|Export"></button><button id="imp" data-l="Import|Import"></button><input id="impF" type="file" accept=".json,application/json" hidden></div><div id="modList"></div></section>
+<section class="tab" id="t-set">
+  <header><h1 data-l="Optionen|Settings"></h1></header>
+  <div class="card" id="setList"></div>
+  <div class="card"><h2 data-l="Pulssensor|Heart rate sensor"></h2>
+    <select id="devSel2" style="width:100%" aria-label="HR"></select>
+    <div id="devHow"></div>
+    <p class="mu" style="margin:8px 0 0" id="btNote"></p></div>
+</section>
 
-<section class="tab" id="t-info"><div id="infoTxt"></div><ul id="discB"></ul><p class="mu" id="ver"></p></section>
+<section class="tab" id="t-info">
+  <header><div class="brand"><img class="logo" alt=""><h1>Info</h1></div></header>
+  <div class="card info"><h2 data-l="So funktioniert es|How it works"></h2><div id="infoTxt"></div></div>
+  <div class="card"><h2 data-l="Haftungsausschluss|Disclaimer"></h2><ul class="disc" id="discB"></ul></div>
+  <div class="card"><h2 data-l="Module|Modules"></h2><div id="modList"></div></div>
+  <p class="mu" style="text-align:center" id="ver"></p>
+</section>
+</main>
 
+<nav><button data-t="train" class="on" data-l="Training|Workout"></button><button data-t="plan" data-l="Plan|Plan"></button><button data-t="hist" data-l="Verlauf|History"></button><button data-t="set" data-l="Optionen|Settings"></button><button data-t="info" data-l="Info|Info"></button></nav>
+<div class="sheet" id="resume" hidden><div><h2 data-l="Unterbrochenes Training|Interrupted workout"></h2><p id="resTxt" style="margin:0 0 12px;font-weight:600"></p>
+  <div class="btns"><button class="btn" id="resGo" data-l="Fortsetzen|Resume"></button><button class="btn ghost" id="resSave" data-l="Speichern|Save"></button></div>
+  <button class="btn ghost" id="resDrop" style="width:100%;margin-top:8px;font-size:14px;padding:11px" data-l="Verwerfen|Discard"></button></div></div>
 <div id="toast"></div>
-<nav><button data-t="train" class="on" data-l="Training|Training"></button><button data-t="plan" data-l="Plan|Plan"></button><button data-t="hist" data-l="Verlauf|History"></button><button data-t="set" data-l="Einstellungen|Settings"></button><button data-t="info" data-l="Info|Info"></button></nav>
-<script src="native.js"></script><script src="app.js"></script></body></html>
+
+<!--native--><script>if(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform())document.write('<script src="native.js"><\/script>')</script><!--/native-->
+<script src="app.js"></script>
+</body>
+</html>

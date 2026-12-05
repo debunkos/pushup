@@ -1,0 +1,1 @@
+Hier legt "npm run vendor" die MediaPipe-Dateien ab. Ohne sie lädt die App das Modell aus dem Internet.

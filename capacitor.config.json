@@ -1,0 +1,9 @@
+{
+  "appId": "de.pushup.app",
+  "appName": "Pushup",
+  "webDir": "www",
+  "android": {
+    "adjustMarginsForEdgeToEdge": "auto",
+    "backgroundColor": "#0b0d10"
+  }
+}
