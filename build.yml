@@ -8,29 +8,37 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
+      - name: Projektstruktur einrichten
+        run: |
+          for f in AndroidManifest.xml MainActivity.kt BleBridge.kt NotifyBridge.kt app-build.gradle.kts index.html ic_launcher.xml ic_launcher_bg.xml ic_launcher_fg.xml ic_notif.xml settings.gradle.kts build.gradle.kts gradle.properties; do
+            test -f "$f" || { echo "FEHLER: Datei $f fehlt im Repository"; exit 1; }
+          done
+          mkdir -p app/src/main/kotlin/de/pushup/app app/src/main/assets app/src/main/res/drawable app/src/main/res/mipmap-anydpi-v26
+          mv app-build.gradle.kts app/build.gradle.kts
+          mv AndroidManifest.xml app/src/main/AndroidManifest.xml
+          mv MainActivity.kt app/src/main/kotlin/de/pushup/app/MainActivity.kt
+          mv BleBridge.kt app/src/main/kotlin/de/pushup/app/BleBridge.kt
+          mv NotifyBridge.kt app/src/main/kotlin/de/pushup/app/NotifyBridge.kt
+          mv index.html app/src/main/assets/index.html
+          mv ic_launcher.xml app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml
+          mv ic_launcher_bg.xml app/src/main/res/drawable/ic_launcher_bg.xml
+          mv ic_launcher_fg.xml app/src/main/res/drawable/ic_launcher_fg.xml
+          mv ic_notif.xml app/src/main/res/drawable/ic_notif.xml
+          find . -path ./.git -prune -o -type f -print
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
-      - name: Abhängigkeiten installieren
-        run: npm install
-      - name: Web-Dateien bauen
+      - name: Android-SDK vorbereiten
         run: |
-          test -f pushup/app.js || { echo "pushup/app.js fehlt"; exit 1; }
-          mkdir -p www
-          cp pushup/index.html pushup/app.js www/
-          npx esbuild pushup/native.js --bundle --format=iife --minify --outfile=www/native.js
-      - name: Android-Projekt erzeugen
-        run: |
-          npx cap add android
-          npx cap sync android
-          sed -i 's|<application|<uses-permission android:name="android.permission.CAMERA"/>\n    <uses-permission android:name="android.permission.RECORD_AUDIO"/>\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>\n    <uses-permission android:name="android.permission.VIBRATE"/>\n    <uses-permission android:name="android.permission.WAKE_LOCK"/>\n    <application|' android/app/src/main/AndroidManifest.xml
-      - name: APK bauen
-        run: cd android && ./gradlew assembleDebug --no-daemon
+          SDKM=$(command -v sdkmanager || ls "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | head -1)
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-34" "build-tools;34.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.7"
+      - run: gradle assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: Pushup-APK
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: OIXII-APK
+          path: app/build/outputs/apk/debug/app-debug.apk
