@@ -10,11 +10,11 @@ jobs:
       - uses: actions/checkout@v4
       - name: Projektstruktur einrichten
         run: |
-          mkdir -p app/src/main/kotlin/de/pushup/app app/src/main/assets app/src/main/res/drawable
+          mkdir -p app/src/main/kotlin/de/up/app app/src/main/assets app/src/main/res/drawable
           [ -f app-build.gradle.kts ] && mv app-build.gradle.kts app/build.gradle.kts || true
           [ -f AndroidManifest.xml ] && mv AndroidManifest.xml app/src/main/AndroidManifest.xml || true
-          [ -f MainActivity.kt ] && mv MainActivity.kt app/src/main/kotlin/de/pushup/app/MainActivity.kt || true
-          [ -f BleBridge.kt ] && mv BleBridge.kt app/src/main/kotlin/de/pushup/app/BleBridge.kt || true
+          [ -f MainActivity.kt ] && mv MainActivity.kt app/src/main/kotlin/de/up/app/MainActivity.kt || true
+          [ -f BleBridge.kt ] && mv BleBridge.kt app/src/main/kotlin/de/up/app/BleBridge.kt || true
           [ -f index.html ] && mv index.html app/src/main/assets/index.html || true
           [ -f ic_launcher.xml ] && mv ic_launcher.xml app/src/main/res/drawable/ic_launcher.xml || true
           find . -path ./.git -prune -o -type f -print
